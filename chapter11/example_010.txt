@@ -1,0 +1,14 @@
+# From: chapter11
+# Language: markdown
+
+# Operational Runbooks
+
+## Runbook: Adding a New Validator
+
+### Prerequisites
+- New server provisioned
+- Network connectivity configured
+- Monitoring agents installed
+
+### Procedure
+1. Generate validator keys

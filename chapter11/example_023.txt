@@ -1,0 +1,16 @@
+# From: chapter11
+# Language: text
+
+6. Update monitoring
+   - Update certificate expiration alerts
+   - Verify certificate monitoring
+
+## Runbook: Emergency Maintenance
+
+### When to Use
+- Critical security vulnerability discovered
+- System compromise detected
+- Data integrity issue
+
+### Procedure
+1. Activate incident response team

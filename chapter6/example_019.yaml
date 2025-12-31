@@ -1,0 +1,40 @@
+# From: chapter6
+# Language: yaml
+
+# istio-validator-policy.yaml
+
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: validator-authz
+  namespace: validators
+spec:
+  selector:
+    matchLabels:
+      app: validator
+  
+  action: ALLOW
+  
+  rules:
+    # Allow from API gateway with JWT
+    - from:
+        - source:
+            principals: ["cluster.local/ns/api-gateway/sa/api-gateway"]
+      to:
+        - operation:
+            methods: ["GET", "POST"]
+            paths: ["/api/*"]
+      when:
+        - key: request.auth.claims[role]
+          values: ["api-gateway"]
+    
+    # Allow validator-to-validator with mTLS
+    - from:
+        - source:
+            principals: ["cluster.local/ns/validators/sa/validator"]
+      to:
+        - operation:
+            ports: ["9000"]
+      when:
+        - key: connection.sni
+          values: ["validator.validators.svc.cluster.local"]

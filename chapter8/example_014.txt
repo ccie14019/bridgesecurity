@@ -1,0 +1,8 @@
+# From: chapter8
+# Language: text
+
+Root CA (offline, air-gapped)
+  └─ Intermediate CA (online, HSM-protected)
+      ├─ Validator CA (issues validator certificates)
+      ├─ Admin CA (issues admin certificates)
+      └─ Service CA (issues service certificates)

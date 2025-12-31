@@ -1,0 +1,42 @@
+# From: chapter6
+# Language: text
+
+! Create VLANs
+vlan 10
+ name MANAGEMENT
+vlan 20
+ name VALIDATORS
+vlan 30
+ name BLOCKCHAIN
+vlan 40
+ name API_GATEWAY
+vlan 50
+ name DATABASE
+vlan 60
+ name MONITORING
+vlan 70
+ name DEVELOPMENT
+vlan 99
+ name DMZ
+
+! Configure trunk port to router
+interface GigabitEthernet0/1
+ description Trunk to Router
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99
+
+! Configure access ports for validators
+interface range GigabitEthernet0/2-11
+ description Validator Nodes
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+
+! Configure access ports for API gateways
+interface range GigabitEthernet0/12-15
+ description API Gateways
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable

@@ -1,0 +1,8 @@
+# From: chapter2
+# Language: text
+
+Source Chain → Validator Signs → Message Queue → Relayer → Destination Chain
+                                       ↓
+                                  Monitoring
+                                       ↓
+                                   Alerting

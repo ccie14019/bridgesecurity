@@ -1,0 +1,58 @@
+# From: chapter9
+# Language: yaml
+
+# alerts.yml
+
+groups:
+  - name: security_alerts
+    interval: 30s
+    rules:
+      # High CPU usage (potential cryptomining)
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is {{ $value }}%"
+      
+      # Memory exhaustion
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is {{ $value }}%"
+      
+      # Unusual disk I/O (potential data exfiltration)
+      - alert: HighDiskIO
+        expr: rate(node_disk_read_bytes_total[5m]) > 100000000
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High disk read on {{ $labels.instance }}"
+          description: "Disk read rate is {{ $value }} bytes/sec"
+      
+      # Unexpected process count
+      - alert: UnexpectedProcesses
+        expr: node_processes_running > 500
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High process count on {{ $labels.instance }}"
+          description: "Running {{ $value }} processes"
+      
+      # File descriptor exhaustion
+      - alert: FileDescriptorExhaustion
+        expr: (node_filefd_allocated / node_filefd_maximum) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "File descriptor usage high on {{ $labels.instance }}"
+          description: "Using {{ $value | humanizePercentage }} of file descriptors"

@@ -1,0 +1,10 @@
+# From: chapter4
+# Language: text
+
+Attacker → DNS Server: 60 byte query (spoofed source: victim IP)
+DNS Server → Victim: 3,000 byte response
+Amplification Factor: 50x
+
+With 1 Gbps attack bandwidth:
+- Attacker sends: 1 Gbps
+- Victim receives: 50 Gbps

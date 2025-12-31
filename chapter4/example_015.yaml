@@ -1,0 +1,86 @@
+# From: chapter4
+# Language: yaml
+
+groups:
+  - name: ddos_detection
+    interval: 30s
+    rules:
+      # High request rate
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[1m]) > 10000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High request rate detected"
+          description: "Request rate is {{ $value }} req/s (threshold: 10000)"
+      
+      # Very high request rate (likely DDoS)
+      - alert: VeryHighRequestRate
+        expr: rate(http_requests_total[1m]) > 50000
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Very high request rate - possible DDoS"
+          description: "Request rate is {{ $value }} req/s (threshold: 50000)"
+      
+      # High error rate
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }}"
+      
+      # High network traffic
+      - alert: HighNetworkTraffic
+        expr: rate(node_network_receive_bytes_total[1m]) > 1000000000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High inbound network traffic"
+          description: "Inbound traffic is {{ $value | humanize }}B/s"
+      
+      # High CPU usage
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is {{ $value }}%"
+      
+      # High memory usage
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is {{ $value }}%"
+      
+      # Validator down
+      - alert: ValidatorDown
+        expr: up{job="validators"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Validator {{ $labels.instance }} is down"
+          description: "Validator has been down for more than 1 minute"
+      
+      # High latency
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High latency detected"
+          description: "95th percentile latency is {{ $value }}s"

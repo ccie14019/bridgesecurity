@@ -1,0 +1,21 @@
+# From: chapter3
+# Language: text
+
+# /configs/router2/frr.conf
+frr version 8.0
+frr defaults traditional
+hostname as64501-router
+log syslog informational
+
+router bgp 64501
+ bgp router-id 10.0.100.2
+ 
+ # Peer with customer (AS 64500)
+ neighbor 10.0.100.1 remote-as 64500
+ neighbor 10.0.100.1 description Customer
+ 
+ # Peer with internet (AS 64502)
+ neighbor 10.0.200.3 remote-as 64502
+ neighbor 10.0.200.3 description Internet-Peer
+
+line vty

@@ -1,0 +1,33 @@
+# From: chapter5
+# Language: text
+
+# /etc/bind/named.conf.options
+
+options {
+    # Response Rate Limiting
+    rate-limit {
+        responses-per-second 10;
+        referrals-per-second 5;
+        nodata-per-second 5;
+        nxdomains-per-second 5;
+        errors-per-second 5;
+        
+        # Slip factor (1 in N responses are truncated instead of dropped)
+        slip 2;
+        
+        # Window size
+        window 15;
+        
+        # IPv4 prefix length for grouping
+        ipv4-prefix-length 24;
+        
+        # IPv6 prefix length for grouping
+        ipv6-prefix-length 56;
+        
+        # Maximum table size
+        max-table-size 20000;
+        
+        # Log rate-limited queries
+        log-only no;
+    };
+}

@@ -1,0 +1,7 @@
+# From: chapter4
+# Language: text
+
+Primary: Direct VPN connections
+Secondary: Cloud provider private networking
+Tertiary: Public internet with encryption
+Emergency: Out-of-band communication (different ISP)

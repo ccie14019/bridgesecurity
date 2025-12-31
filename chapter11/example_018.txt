@@ -1,0 +1,16 @@
+# From: chapter11
+# Language: text
+
+9. Update documentation
+   - Add to validator inventory
+   - Update network diagrams
+   - Update monitoring dashboards
+
+## Runbook: Certificate Rotation
+
+### Prerequisites
+- New certificates generated
+- Tested in staging environment
+
+### Procedure
+1. Generate new certificates

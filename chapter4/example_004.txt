@@ -1,0 +1,14 @@
+# From: chapter4
+# Language: text
+
+Region 1 (US East):
+  - Validator 1 (AWS)
+  - Validator 2 (GCP)
+  
+Region 2 (EU West):
+  - Validator 3 (Azure)
+  - Validator 4 (OVH)
+  
+Region 3 (Asia Pacific):
+  - Validator 5 (AWS)
+  - Validator 6 (Alibaba Cloud)

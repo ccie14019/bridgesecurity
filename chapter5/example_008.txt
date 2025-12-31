@@ -1,0 +1,27 @@
+# From: chapter5
+# Language: text
+
+# /etc/unbound/unbound.conf
+
+server:
+    # Enable DNSSEC validation
+    auto-trust-anchor-file: "/var/lib/unbound/root.key"
+    val-log-level: 2
+    
+    # Security options
+    hide-identity: yes
+    hide-version: yes
+    harden-glue: yes
+    harden-dnssec-stripped: yes
+    
+    # Performance
+    num-threads: 4
+    msg-cache-size: 128m
+    rrset-cache-size: 256m
+    
+    # Access control
+    access-control: 10.0.0.0/8 allow
+    access-control: 127.0.0.1 allow
+    
+    # Rate limiting
+    ratelimit: 1000

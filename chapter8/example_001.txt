@@ -1,0 +1,7 @@
+# From: chapter8
+# Language: text
+
+TLS 1.0 (1999): DEPRECATED - Multiple vulnerabilities
+TLS 1.1 (2006): DEPRECATED - Weak cryptography
+TLS 1.2 (2008): ACCEPTABLE - Still widely used
+TLS 1.3 (2018): RECOMMENDED - Modern, secure, faster

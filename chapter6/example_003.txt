@@ -1,0 +1,47 @@
+# From: chapter6
+# Language: text
+
+! Configure VLAN interfaces
+interface Vlan10
+ description Management
+ ip address 10.0.10.1 255.255.255.0
+
+interface Vlan20
+ description Validators
+ ip address 10.0.20.1 255.255.255.0
+
+interface Vlan30
+ description Blockchain
+ ip address 10.0.30.1 255.255.255.0
+
+interface Vlan40
+ description API Gateway
+ ip address 10.0.40.1 255.255.255.0
+
+! Access Control Lists
+
+! Allow management to access validators (SSH only)
+ip access-list extended MGMT-TO-VALIDATORS
+ permit tcp 10.0.10.0 0.0.0.255 10.0.20.0 0.0.0.255 eq 22
+ deny ip any any log
+
+! Allow API gateway to access validators (API port only)
+ip access-list extended API-TO-VALIDATORS
+ permit tcp 10.0.40.0 0.0.0.255 10.0.20.0 0.0.0.255 eq 8080
+ deny ip any any log
+
+! Allow validators to access blockchain nodes
+ip access-list extended VALIDATORS-TO-BLOCKCHAIN
+ permit tcp 10.0.20.0 0.0.0.255 10.0.30.0 0.0.0.255 eq 8545
+ permit tcp 10.0.20.0 0.0.0.255 10.0.30.0 0.0.0.255 eq 8899
+ deny ip any any log
+
+! Allow validators to communicate with each other
+ip access-list extended VALIDATOR-TO-VALIDATOR
+ permit tcp 10.0.20.0 0.0.0.255 10.0.20.0 0.0.0.255 eq 9000
+ permit udp 10.0.20.0 0.0.0.255 10.0.20.0 0.0.0.255 eq 9000
+ deny ip any any log
+
+! Apply ACLs to VLAN interfaces
+interface Vlan20
+ ip access-group VALIDATOR-TO-VALIDATOR in

@@ -1,0 +1,14 @@
+# From: chapter7
+# Language: text
+
+Cluster 1 - US (4 validators):
+  - US-East-1 (2 validators)
+  - US-West-2 (2 validators)
+
+Cluster 2 - EU (3 validators):
+  - EU-West-1 (2 validators)
+  - EU-Central-1 (1 validator)
+
+Cluster 3 - APAC (3 validators):
+  - APAC-Southeast-1 (2 validators)
+  - APAC-Northeast-1 (1 validator)

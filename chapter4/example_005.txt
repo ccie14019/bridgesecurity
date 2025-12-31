@@ -1,0 +1,6 @@
+# From: chapter4
+# Language: text
+
+Normal Operations: 1 Gbps
+Provisioned Capacity: 10 Gbps
+DDoS Protection: 100+ Gbps (via cloud provider)

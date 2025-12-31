@@ -1,0 +1,8 @@
+# From: chapter7
+# Language: text
+
+US-East ↔ US-West: 60-80ms
+US-East ↔ EU-West: 80-100ms
+US-East ↔ APAC-Southeast: 200-250ms
+EU-West ↔ APAC-Southeast: 160-200ms
+US-West ↔ APAC-Northeast: 100-120ms

@@ -1,0 +1,63 @@
+# From: chapter7
+# Language: yaml
+
+# Route53 health check and failover configuration
+
+# Primary region health check
+PrimaryHealthCheck:
+  Type: AWS::Route53::HealthCheck
+  Properties:
+    HealthCheckConfig:
+      Type: HTTPS
+      ResourcePath: /health
+      FullyQualifiedDomainName: us-east.bridge.example.com
+      Port: 443
+      RequestInterval: 30
+      FailureThreshold: 3
+    HealthCheckTags:
+      - Key: Name
+        Value: primary-region-health
+
+# Backup region health check
+BackupHealthCheck:
+  Type: AWS::Route53::HealthCheck
+  Properties:
+    HealthCheckConfig:
+      Type: HTTPS
+      ResourcePath: /health
+      FullyQualifiedDomainName: eu-west.bridge.example.com
+      Port: 443
+      RequestInterval: 30
+      FailureThreshold: 3
+    HealthCheckTags:
+      - Key: Name
+        Value: backup-region-health
+
+# DNS record with failover
+BridgeDNSRecord:
+  Type: AWS::Route53::RecordSet
+  Properties:
+    HostedZoneId: Z1234567890ABC
+    Name: api.bridge.example.com
+    Type: A
+    SetIdentifier: primary
+    Failover: PRIMARY
+    HealthCheckId: !Ref PrimaryHealthCheck
+    AliasTarget:
+      HostedZoneId: Z1234567890ABC
+      DNSName: us-east.bridge.example.com
+      EvaluateTargetHealth: true
+
+BackupDNSRecord:
+  Type: AWS::Route53::RecordSet
+  Properties:
+    HostedZoneId: Z1234567890ABC
+    Name: api.bridge.example.com
+    Type: A
+    SetIdentifier: backup
+    Failover: SECONDARY
+    HealthCheckId: !Ref BackupHealthCheck
+    AliasTarget:
+      HostedZoneId: Z1234567890ABC
+      DNSName: eu-west.bridge.example.com
+      EvaluateTargetHealth: true

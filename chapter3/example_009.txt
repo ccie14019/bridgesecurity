@@ -1,0 +1,18 @@
+# From: chapter3
+# Language: text
+
+AS 64500 (Your Network)
+  ├─ Router 1 (FRRouting)
+  ├─ Validator 1
+  └─ Validator 2
+
+AS 64501 (Upstream Provider)
+  └─ Router 2 (FRRouting)
+
+AS 64502 (Attacker)
+  └─ Router 3 (FRRouting)
+
+Monitoring
+  ├─ Routinator (RPKI validator)
+  ├─ BGP Monitor
+  └─ Grafana Dashboard

@@ -1,0 +1,17 @@
+# From: chapter5
+# Language: yaml
+
+# validator-config.yaml
+
+validators:
+  - id: validator-1
+    address: 203.0.113.10:9000
+    public_key: "0x1234..."
+  
+  - id: validator-2
+    address: 203.0.113.11:9000
+    public_key: "0x5678..."
+  
+  - id: validator-3
+    address: 198.51.100.10:9000
+    public_key: "0x9abc..."

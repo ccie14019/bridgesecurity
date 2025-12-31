@@ -1,0 +1,17 @@
+# From: chapter2
+# Language: yaml
+
+destination_validator:
+  chain: arbitrum
+  rpc_endpoints:
+    - https://arb-mainnet.g.alchemy.com/v2/YOUR-API-KEY
+    - https://arbitrum-mainnet.infura.io/v3/YOUR-PROJECT-ID
+  message_queue:
+    type: redis
+    address: redis.bridge.example.com:6379
+  execution:
+    gas_limit: 500000
+    max_retries: 3
+    retry_delay: 60s
+  network:
+    listen_address: 0.0.0.0:9001

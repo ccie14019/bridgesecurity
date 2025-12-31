@@ -1,0 +1,7 @@
+# From: chapter3
+# Language: text
+
+AS 64500 announces 192.0.2.0/24
+  → AS 64501 receives it, accepts it, forwards to AS 64502
+    → AS 64502 receives it, accepts it, forwards to AS 64503
+      → AS 64503 receives it, accepts it, forwards to AS 64504

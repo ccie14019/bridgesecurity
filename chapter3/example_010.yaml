@@ -1,0 +1,93 @@
+# From: chapter3
+# Language: yaml
+
+version: '3.8'
+
+services:
+  # AS 64500 - Your network
+  router1:
+    image: frrouting/frr:latest
+    container_name: as64500-router
+    privileged: true
+    volumes:
+      - ./configs/router1:/etc/frr
+    networks:
+      as64500:
+        ipv4_address: 10.0.1.1
+      transit:
+        ipv4_address: 10.0.100.1
+
+  validator1:
+    image: alpine:latest
+    container_name: as64500-validator1
+    command: sleep infinity
+    networks:
+      as64500:
+        ipv4_address: 10.0.1.10
+
+  validator2:
+    image: alpine:latest
+    container_name: as64500-validator2
+    command: sleep infinity
+    networks:
+      as64500:
+        ipv4_address: 10.0.1.11
+
+  # AS 64501 - Upstream provider
+  router2:
+    image: frrouting/frr:latest
+    container_name: as64501-router
+    privileged: true
+    volumes:
+      - ./configs/router2:/etc/frr
+    networks:
+      transit:
+        ipv4_address: 10.0.100.2
+      internet:
+        ipv4_address: 10.0.200.2
+
+  # AS 64502 - Attacker
+  router3:
+    image: frrouting/frr:latest
+    container_name: as64502-router
+    privileged: true
+    volumes:
+      - ./configs/router3:/etc/frr
+    networks:
+      internet:
+        ipv4_address: 10.0.200.3
+
+  # RPKI validator
+  routinator:
+    image: nlnetlabs/routinator:latest
+    container_name: routinator
+    command: server --http 0.0.0.0:8323
+    ports:
+      - "8323:8323"
+    networks:
+      monitoring:
+
+  # BGP monitor
+  bgpmonitor:
+    build: ./bgpmonitor
+    container_name: bgpmonitor
+    volumes:
+      - ./bgpmonitor:/app
+    networks:
+      monitoring:
+      internet:
+
+networks:
+  as64500:
+    ipam:
+      config:
+        - subnet: 10.0.1.0/24
+  transit:
+    ipam:
+      config:
+        - subnet: 10.0.100.0/24
+  internet:
+    ipam:
+      config:
+        - subnet: 10.0.200.0/24
+  monitoring:

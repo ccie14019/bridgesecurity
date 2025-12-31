@@ -1,0 +1,59 @@
+# From: chapter9
+# Language: yaml
+
+# filebeat/filebeat.yml
+
+filebeat.inputs:
+  # System logs
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/syslog
+      - /var/log/auth.log
+    fields:
+      log_type: system
+  
+  # Validator logs
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/validator/*.log
+    fields:
+      log_type: validator
+    multiline:
+      pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}'
+      negate: true
+      match: after
+  
+  # Nginx logs
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/access.log
+    fields:
+      log_type: nginx_access
+  
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/error.log
+    fields:
+      log_type: nginx_error
+  
+  # Audit logs
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/audit/audit.log
+    fields:
+      log_type: audit
+
+# Output to Logstash
+output.logstash:
+  hosts: ["logstash:5044"]
+
+# Processors
+processors:
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~
+  - add_docker_metadata: ~

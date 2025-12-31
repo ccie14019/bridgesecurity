@@ -1,0 +1,17 @@
+# From: chapter2
+# Language: yaml
+
+source_validator:
+  chain: ethereum
+  rpc_endpoints:
+    - https://eth-mainnet.g.alchemy.com/v2/YOUR-API-KEY
+    - https://mainnet.infura.io/v3/YOUR-PROJECT-ID
+  validator_peers:
+    - validator-2.bridge.example.com:9000
+    - validator-3.bridge.example.com:9000
+  consensus:
+    threshold: 4  # 4 of 7 validators required
+    timeout: 30s
+  network:
+    listen_address: 0.0.0.0:9000
+    external_address: validator-1.bridge.example.com:9000

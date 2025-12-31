@@ -1,0 +1,19 @@
+# From: chapter7
+# Language: text
+
+## Scenario 3: Consensus Failure
+
+**Detection:**
+- Validators can't reach consensus
+- Transactions stuck in pending
+- Split-brain scenario
+
+**Response:**
+1. Identify which validators are out of sync
+2. Stop minority partition
+3. Allow majority to continue
+4. Resync minority from majority
+5. Restart minority validators
+6. Verify consensus restored
+
+**Commands:**

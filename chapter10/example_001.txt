@@ -1,0 +1,12 @@
+# From: chapter10
+# Language: text
+
+1. PREPARATION
+   ↓
+2. DETECTION & ANALYSIS
+   ↓
+3. CONTAINMENT, ERADICATION & RECOVERY
+   ↓
+4. POST-INCIDENT ACTIVITY
+   ↓
+   (Loop back to Preparation)

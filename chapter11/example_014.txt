@@ -1,0 +1,4 @@
+# From: chapter11
+# Language: text
+
+5. Start validator in sync mode

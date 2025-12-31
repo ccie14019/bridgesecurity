@@ -1,0 +1,13 @@
+# From: chapter6
+# Language: text
+
+Validator 1 (US-East)
+       /    |    \
+      /     |     \
+     /      |      \
+Validator 2 | Validator 3
+  (US-West) |   (EU-West)
+     \      |      /
+      \     |     /
+       \    |    /
+        Validator 4 (APAC)

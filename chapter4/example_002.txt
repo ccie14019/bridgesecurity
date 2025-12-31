@@ -1,0 +1,6 @@
+# From: chapter4
+# Language: text
+
+Layer 3/4: 500 Gbps UDP flood saturating your bandwidth
+Layer 4: 5 million pps SYN flood exhausting your connection tables
+Layer 7: 50,000 rps HTTP flood targeting expensive API endpoints

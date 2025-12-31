@@ -1,0 +1,45 @@
+# From: chapter6
+# Language: text
+
+VLAN 10: Management Network (10.0.10.0/24)
+  - Jump boxes / bastion hosts
+  - Administrative access
+  - Monitoring systems
+  - Log aggregation
+
+VLAN 20: Validator Network (10.0.20.0/24)
+  - Validator nodes
+  - Consensus protocol traffic
+  - Inter-validator communication
+
+VLAN 30: Blockchain Connections (10.0.30.0/24)
+  - Ethereum full nodes
+  - Solana validators
+  - Other blockchain connections
+
+VLAN 40: API Gateway (10.0.40.0/24)
+  - Load balancers
+  - API servers
+  - Rate limiting
+  - Authentication services
+
+VLAN 50: Database Layer (10.0.50.0/24)
+  - Transaction database
+  - State database
+  - Cache servers (Redis)
+
+VLAN 60: Monitoring & Logging (10.0.60.0/24)
+  - Prometheus
+  - Grafana
+  - ELK stack
+  - Alert manager
+
+VLAN 70: Development/Staging (10.0.70.0/24)
+  - Test validators
+  - Staging environment
+  - CI/CD systems
+
+VLAN 99: DMZ (10.0.99.0/24)
+  - Public-facing web servers
+  - Documentation
+  - Status page

@@ -1,0 +1,24 @@
+# From: chapter5
+# Language: text
+
+# /etc/bind/zones/db.rpz.example.com
+
+$TTL 60
+@   IN  SOA ns1.example.com. admin.example.com. (
+        2024010101  ; Serial
+        3600        ; Refresh
+        1800        ; Retry
+        604800      ; Expire
+        60 )        ; Minimum TTL
+
+    IN  NS  ns1.example.com.
+
+; Block known malicious domains
+malicious.com.rpz.example.com.  IN  CNAME  .
+phishing.com.rpz.example.com.   IN  CNAME  .
+
+; Block entire TLD
+*.tk.rpz.example.com.           IN  CNAME  .
+
+; Redirect to warning page
+scam.com.rpz.example.com.       IN  A      192.0.2.1

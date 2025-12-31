@@ -1,0 +1,4 @@
+# From: chapter11
+# Language: text
+
+5. Verify all validators

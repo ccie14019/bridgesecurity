@@ -1,0 +1,64 @@
+# From: chapter11
+# Language: markdown
+
+# Infrastructure Security Audit Checklist
+
+## Network Security
+- [ ] VLANs configured and tested
+- [ ] Firewall rules implemented and verified
+- [ ] VPN mesh network operational
+- [ ] BGP security (RPKI) configured
+- [ ] DDoS protection active
+- [ ] DNS security (DNSSEC) implemented
+- [ ] Network segmentation verified
+- [ ] Zero-trust architecture implemented
+
+## System Security
+- [ ] Operating systems hardened
+- [ ] Unnecessary services disabled
+- [ ] Security updates applied
+- [ ] Kernel parameters tuned for security
+- [ ] File integrity monitoring (AIDE) configured
+- [ ] Audit logging (auditd) enabled
+- [ ] Antivirus/EDR deployed
+- [ ] Host-based firewall configured
+
+## Access Control
+- [ ] SSH keys properly managed
+- [ ] MFA enabled for all access
+- [ ] Bastion hosts configured
+- [ ] JIT access implemented
+- [ ] Privileged access monitored
+- [ ] Service accounts minimized
+- [ ] Password policies enforced
+- [ ] Access logs centralized
+
+## Certificate Management
+- [ ] TLS 1.2+ enforced
+- [ ] Strong cipher suites configured
+- [ ] Certificates from trusted CA
+- [ ] Automated renewal configured
+- [ ] Certificate monitoring active
+- [ ] mTLS for validator communication
+- [ ] Certificate rotation tested
+- [ ] Backup certificates available
+
+## Monitoring & Logging
+- [ ] Prometheus deployed
+- [ ] Grafana dashboards configured
+- [ ] Alert rules defined
+- [ ] Log aggregation (ELK) operational
+- [ ] Security event monitoring active
+- [ ] Anomaly detection configured
+- [ ] Blockchain state monitoring active
+- [ ] Retention policies defined
+
+## Backup & Recovery
+- [ ] Automated backups configured
+- [ ] Backup encryption enabled
+- [ ] Off-site backup storage
+- [ ] Backup verification automated
+- [ ] Recovery procedures documented
+- [ ] Recovery tested successfully
+- [ ] RTO/RPO defined and achievable
+- [ ] Disaster recovery plan documented

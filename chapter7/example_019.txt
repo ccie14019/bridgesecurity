@@ -1,0 +1,18 @@
+# From: chapter7
+# Language: text
+
+## Scenario 4: Network Partition
+
+**Detection:**
+- Validators in different regions can't communicate
+- High latency or packet loss
+- Consensus timeouts
+
+**Response:**
+1. Identify affected network paths
+2. Reroute traffic through alternate paths
+3. If partition persists, activate single-region mode
+4. Wait for network recovery
+5. Resync regions when connectivity restored
+
+**Commands:**

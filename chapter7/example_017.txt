@@ -1,0 +1,27 @@
+# From: chapter7
+# Language: text
+
+**Recovery:**
+1. Investigate root cause
+2. Fix issues in primary region
+3. Restore from backup if needed
+4. Sync data from secondary to primary
+5. Test primary region thoroughly
+6. Plan failback during maintenance window
+
+## Scenario 2: Database Corruption
+
+**Detection:**
+- Database consistency checks failing
+- Transaction validation errors
+- State mismatches between validators
+
+**Response:**
+1. Stop accepting new transactions
+2. Identify last known good state
+3. Restore from backup
+4. Replay transactions from blockchain
+5. Verify state consistency
+6. Resume operations
+
+**Commands:**

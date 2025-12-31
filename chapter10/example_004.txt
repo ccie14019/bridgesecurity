@@ -1,0 +1,47 @@
+# From: chapter10
+# Language: markdown
+
+# Playbook: Suspected Validator Compromise
+
+## Detection Indicators
+- Unusual validator behavior
+- Unexpected transactions signed
+- Abnormal network connections
+- File integrity violations
+
+## Immediate Actions (< 5 minutes)
+1. [ ] Activate incident response team
+2. [ ] Isolate suspected validator from network
+3. [ ] Capture memory dump
+4. [ ] Preserve logs
+5. [ ] Document timeline
+
+## Investigation (< 30 minutes)
+1. [ ] Analyze validator logs
+2. [ ] Check transaction history
+3. [ ] Review network connections
+4. [ ] Examine file system changes
+5. [ ] Identify attack vector
+
+## Containment (< 1 hour)
+1. [ ] Rotate validator keys
+2. [ ] Update firewall rules
+3. [ ] Deploy patches if vulnerability found
+4. [ ] Monitor for continued attack
+
+## Communication
+- Internal: Notify leadership immediately
+- External: Prepare statement (if funds at risk)
+- Regulatory: Notify if required by law
+
+## Recovery
+1. [ ] Restore validator from clean backup
+2. [ ] Verify integrity
+3. [ ] Gradually restore to service
+4. [ ] Monitor closely for 48 hours
+
+## Post-Incident
+1. [ ] Complete forensic analysis
+2. [ ] Document lessons learned
+3. [ ] Update security controls
+4. [ ] Conduct team debrief

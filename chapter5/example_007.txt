@@ -1,0 +1,30 @@
+# From: chapter5
+# Language: text
+
+# /etc/bind/named.conf.options
+
+options {
+    directory "/var/cache/bind";
+    
+    # Enable DNSSEC validation
+    dnssec-validation auto;
+    
+    # Use root trust anchor
+    managed-keys-directory "/var/cache/bind/managed-keys";
+    
+    # Forwarders (optional)
+    forwarders {
+        1.1.1.1;  # Cloudflare DNS (supports DNSSEC)
+        8.8.8.8;  # Google DNS (supports DNSSEC)
+    };
+    
+    # Security options
+    allow-query { any; };
+    allow-recursion { 10.0.0.0/8; 127.0.0.1; };
+    
+    # Rate limiting
+    rate-limit {
+        responses-per-second 10;
+        window 5;
+    };
+};

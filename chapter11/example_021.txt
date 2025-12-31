@@ -1,0 +1,4 @@
+# From: chapter11
+# Language: text
+
+4. Deploy to remaining validators (rolling)

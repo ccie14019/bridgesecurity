@@ -1,0 +1,54 @@
+# From: chapter11
+# Language: markdown
+
+# Application Security Audit Checklist
+
+## Code Security
+- [ ] Security code review completed
+- [ ] Static analysis (SAST) passed
+- [ ] Dynamic analysis (DAST) passed
+- [ ] Dependency scanning completed
+- [ ] No known vulnerabilities
+- [ ] Secrets not in code
+- [ ] Input validation implemented
+- [ ] Output encoding implemented
+
+## Smart Contract Security
+- [ ] Professional audit completed
+- [ ] Formal verification performed
+- [ ] Test coverage > 95%
+- [ ] Fuzzing completed
+- [ ] Upgrade mechanism tested
+- [ ] Emergency pause implemented
+- [ ] Rate limiting configured
+- [ ] Reentrancy protection verified
+
+## API Security
+- [ ] Authentication required
+- [ ] Authorization enforced
+- [ ] Rate limiting implemented
+- [ ] Input validation strict
+- [ ] CORS properly configured
+- [ ] API versioning implemented
+- [ ] Error messages sanitized
+- [ ] API documentation complete
+
+## Data Security
+- [ ] Encryption at rest
+- [ ] Encryption in transit
+- [ ] Key management secure
+- [ ] Data classification defined
+- [ ] PII handling compliant
+- [ ] Data retention policies
+- [ ] Secure deletion procedures
+- [ ] Database hardened
+
+## Validator Security
+- [ ] Private keys in HSM
+- [ ] Key ceremony documented
+- [ ] Multi-signature required
+- [ ] Consensus protocol tested
+- [ ] Byzantine fault tolerance verified
+- [ ] Slashing conditions defined
+- [ ] Validator monitoring active
+- [ ] Failover tested

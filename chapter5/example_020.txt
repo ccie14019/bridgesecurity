@@ -1,0 +1,19 @@
+# From: chapter5
+# Language: text
+
+# /etc/bind/named.conf.options
+
+options {
+    # Enable RPZ
+    response-policy {
+        zone "rpz.example.com";
+    };
+}
+
+# /etc/bind/named.conf.local
+
+zone "rpz.example.com" {
+    type master;
+    file "/etc/bind/zones/db.rpz.example.com";
+    allow-query { none; };
+};

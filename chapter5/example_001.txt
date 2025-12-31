@@ -1,0 +1,8 @@
+# From: chapter5
+# Language: text
+
+Root Zone (.)
+  └─ Signs TLD zone (.com)
+      └─ Signs domain zone (example.com)
+          └─ Signs subdomain zone (bridge.example.com)
+              └─ Signs individual records (validator1.bridge.example.com)

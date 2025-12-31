@@ -1,0 +1,39 @@
+# From: chapter3
+# Language: text
+
+# /configs/router1/frr.conf
+frr version 8.0
+frr defaults traditional
+hostname as64500-router
+log syslog informational
+
+# Enable BGP
+router bgp 64500
+ bgp router-id 10.0.1.1
+ 
+ # Announce your prefix
+ network 10.0.1.0/24
+ 
+ # Peer with upstream (AS 64501)
+ neighbor 10.0.100.2 remote-as 64501
+ neighbor 10.0.100.2 description Upstream-Provider
+ 
+ # RPKI configuration
+ rpki
+  rpki cache routinator 8323 preference 1
+ exit
+ 
+ # Route map for RPKI validation
+ route-map RPKI-IN permit 10
+  match rpki valid
+  set local-preference 200
+ route-map RPKI-IN permit 20
+  match rpki notfound
+  set local-preference 100
+ route-map RPKI-IN deny 30
+  match rpki invalid
+ 
+ # Apply route map to neighbor
+ neighbor 10.0.100.2 route-map RPKI-IN in
+
+line vty

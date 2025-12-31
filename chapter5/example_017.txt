@@ -1,0 +1,32 @@
+# From: chapter5
+# Language: text
+
+# /etc/bird/bird.conf
+
+router id 203.0.113.10;
+
+protocol static {
+    # Announce anycast prefix
+    route 203.0.113.1/32 via "lo";
+}
+
+protocol bgp upstream1 {
+    local as 64500;
+    neighbor 198.51.100.1 as 64501;
+    
+    export filter {
+        # Only announce anycast prefix
+        if net = 203.0.113.1/32 then accept;
+        reject;
+    };
+}
+
+protocol bgp upstream2 {
+    local as 64500;
+    neighbor 198.51.100.2 as 64502;
+    
+    export filter {
+        if net = 203.0.113.1/32 then accept;
+        reject;
+    };
+}

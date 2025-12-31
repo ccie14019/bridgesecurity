@@ -1,0 +1,7 @@
+# From: chapter3
+# Language: text
+
+# ROA for validator network
+Prefix: 192.0.2.0/24
+Max Length: /24
+Origin AS: 64500

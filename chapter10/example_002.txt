@@ -1,0 +1,13 @@
+# From: chapter10
+# Language: text
+
+Incident Commander (IC)
+  ├─ Technical Lead (investigates and remediates)
+  ├─ Communications Lead (internal and external comms)
+  ├─ Legal Counsel (regulatory and legal issues)
+  └─ Business Lead (business impact and decisions)
+
+On-Call Rotation:
+  - Primary: Available 24/7, responds within 15 minutes
+  - Secondary: Backup, responds within 30 minutes
+  - Escalation: Senior leadership, responds within 1 hour

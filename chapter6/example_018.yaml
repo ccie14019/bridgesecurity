@@ -1,0 +1,65 @@
+# From: chapter6
+# Language: yaml
+
+# cilium-validator-policy.yaml
+
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: validator-l7-policy
+  namespace: validators
+spec:
+  endpointSelector:
+    matchLabels:
+      app: validator
+  
+  ingress:
+    # Allow HTTP API from gateway (with L7 filtering)
+    - fromEndpoints:
+        - matchLabels:
+            app: api-gateway
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+          rules:
+            http:
+              - method: "GET"
+                path: "/api/.*"
+              - method: "POST"
+                path: "/api/transfer"
+                headers:
+                  - "Authorization: Bearer .*"
+    
+    # Allow validator-to-validator (with identity verification)
+    - fromEndpoints:
+        - matchLabels:
+            app: validator
+      toPorts:
+        - ports:
+            - port: "9000"
+              protocol: TCP
+  
+  egress:
+    # Allow to blockchain nodes
+    - toEndpoints:
+        - matchLabels:
+            app: ethereum-node
+      toPorts:
+        - ports:
+            - port: "8545"
+              protocol: TCP
+    
+    # Allow DNS
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "*.bridge.example.com"
+              - matchPattern: "*.ethereum.org"

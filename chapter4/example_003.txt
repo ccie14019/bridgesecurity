@@ -1,0 +1,12 @@
+# From: chapter4
+# Language: text
+
+Internet
+   ↓
+Edge Layer (DDoS Protection)
+   ↓
+API Gateway Layer
+   ↓
+Validator Network (Private)
+   ↓
+Blockchain Networks

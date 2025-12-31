@@ -1,0 +1,90 @@
+# From: chapter6
+# Language: yaml
+
+# validator-network-policy.yaml
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: validator-network-policy
+  namespace: validators
+spec:
+  podSelector:
+    matchLabels:
+      app: validator
+  
+  policyTypes:
+    - Ingress
+    - Egress
+  
+  ingress:
+    # Allow from other validators
+    - from:
+        - podSelector:
+            matchLabels:
+              app: validator
+      ports:
+        - protocol: TCP
+          port: 9000
+        - protocol: UDP
+          port: 9000
+    
+    # Allow from API gateway
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: api-gateway
+      ports:
+        - protocol: TCP
+          port: 8080
+    
+    # Allow from monitoring
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: monitoring
+      ports:
+        - protocol: TCP
+          port: 9100
+  
+  egress:
+    # Allow to other validators
+    - to:
+        - podSelector:
+            matchLabels:
+              app: validator
+      ports:
+        - protocol: TCP
+          port: 9000
+        - protocol: UDP
+          port: 9000
+    
+    # Allow to blockchain nodes
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              name: blockchain
+      ports:
+        - protocol: TCP
+          port: 8545  # Ethereum
+        - protocol: TCP
+          port: 8899  # Solana
+    
+    # Allow DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              name: kube-system
+        - podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+    
+    # Allow HTTPS for external APIs
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 443

@@ -1,0 +1,20 @@
+# From: chapter7
+# Language: text
+
+North America (3 validators):
+  - US-East (Virginia)
+  - US-West (Oregon)
+  - Canada (Toronto)
+
+Europe (3 validators):
+  - EU-West (Ireland)
+  - EU-Central (Frankfurt)
+  - UK (London)
+
+Asia-Pacific (3 validators):
+  - APAC-Southeast (Singapore)
+  - APAC-Northeast (Tokyo)
+  - APAC-South (Mumbai)
+
+South America (1 validator):
+  - SA-East (São Paulo)

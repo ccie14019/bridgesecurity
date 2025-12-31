@@ -1,0 +1,21 @@
+# From: chapter7
+# Language: markdown
+
+# Disaster Recovery Runbook
+
+## Scenario 1: Primary Region Complete Failure
+
+**Detection:**
+- All validators in primary region unreachable
+- Health checks failing for 5+ minutes
+- No consensus activity
+
+**Response:**
+1. Verify failure is real (not network issue)
+2. Activate DR team via PagerDuty
+3. Execute automated failover to secondary region
+4. Verify secondary region is processing transactions
+5. Update status page
+6. Communicate with users
+
+**Commands:**

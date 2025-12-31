@@ -1,0 +1,14 @@
+# From: chapter7
+# Language: text
+
+Primary Cluster (Active):
+  - US-East (4 validators)
+  - US-West (3 validators)
+  
+Secondary Cluster (Active):
+  - EU-West (2 validators)
+  - EU-Central (1 validator)
+
+Disaster Recovery (Passive):
+  - APAC-Southeast (2 validators)
+  - APAC-Northeast (1 validator)

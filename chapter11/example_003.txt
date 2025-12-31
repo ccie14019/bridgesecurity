@@ -1,0 +1,44 @@
+# From: chapter11
+# Language: markdown
+
+# Operational Security Audit Checklist
+
+## Incident Response
+- [ ] IR team defined
+- [ ] IR playbooks created
+- [ ] IR tools configured
+- [ ] IR drills conducted
+- [ ] Communication protocols defined
+- [ ] Escalation procedures documented
+- [ ] Legal contacts established
+- [ ] Insurance coverage verified
+
+## Change Management
+- [ ] Change approval process
+- [ ] Testing requirements defined
+- [ ] Rollback procedures documented
+- [ ] Change windows scheduled
+- [ ] Communication plan
+- [ ] Post-change verification
+- [ ] Change log maintained
+- [ ] Emergency change process
+
+## Compliance
+- [ ] Regulatory requirements identified
+- [ ] Compliance controls implemented
+- [ ] Audit trail complete
+- [ ] Privacy policy published
+- [ ] Terms of service published
+- [ ] KYC/AML procedures (if required)
+- [ ] Data residency compliant
+- [ ] Regular compliance audits
+
+## Documentation
+- [ ] Architecture documented
+- [ ] Runbooks created
+- [ ] API documentation complete
+- [ ] Security procedures documented
+- [ ] Disaster recovery plan
+- [ ] Contact information current
+- [ ] Training materials created
+- [ ] User documentation published

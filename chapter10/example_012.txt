@@ -1,0 +1,31 @@
+# From: chapter10
+# Language: markdown
+
+# External Communication Template
+
+## For Users (Status Page)
+
+### Initial Notification
+"We are investigating reports of [brief description]. Our team is actively working on this issue. We will provide updates every 30 minutes."
+
+### Update
+"Update: We have identified the issue as [description]. We are implementing a fix. Expected resolution: [time]. No user funds are at risk."
+
+### Resolution
+"Resolved: The issue has been resolved. All systems are operating normally. We apologize for any inconvenience."
+
+## For Media (If Required)
+
+### Statement Template
+"[Company] experienced [brief description] on [date]. Our security team responded immediately and [action taken]. [Impact statement]. No user funds were compromised. We have implemented additional security measures to prevent similar incidents."
+
+## For Regulators (If Required)
+
+### Incident Report
+Formal incident report including:
+- Incident description
+- Timeline
+- Impact assessment
+- Response actions
+- Remediation plan
+- Contact information

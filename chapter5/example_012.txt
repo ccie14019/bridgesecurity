@@ -1,0 +1,19 @@
+# From: chapter5
+# Language: text
+
+# DNS zone file for bridge.example.com
+
+; Validator SRV records
+_validator._tcp.bridge.example.com. 300 IN SRV 10 10 9000 validator1.bridge.example.com.
+_validator._tcp.bridge.example.com. 300 IN SRV 10 10 9000 validator2.bridge.example.com.
+_validator._tcp.bridge.example.com. 300 IN SRV 10 10 9000 validator3.bridge.example.com.
+
+; Validator A records
+validator1.bridge.example.com. 300 IN A 203.0.113.10
+validator2.bridge.example.com. 300 IN A 203.0.113.11
+validator3.bridge.example.com. 300 IN A 198.51.100.10
+
+; Validator public keys (TXT records)
+validator1.bridge.example.com. 300 IN TXT "pubkey=0x1234..."
+validator2.bridge.example.com. 300 IN TXT "pubkey=0x5678..."
+validator3.bridge.example.com. 300 IN TXT "pubkey=0x9abc..."

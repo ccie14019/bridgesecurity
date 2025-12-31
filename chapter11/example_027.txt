@@ -1,0 +1,9 @@
+# From: chapter11
+# Language: text
+
+5. Perform maintenance
+   - Apply security patches
+   - Fix identified issues
+   - Verify fixes
+
+6. Test in staging

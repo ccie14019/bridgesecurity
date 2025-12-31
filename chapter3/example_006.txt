@@ -1,0 +1,10 @@
+# From: chapter3
+# Language: text
+
+Your BGP Router ← BGP Session → Route Collector
+                                      ↓
+                                  Database
+                                      ↓
+                              Analysis Engine
+                                      ↓
+                                  Alerting

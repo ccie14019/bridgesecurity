@@ -1,0 +1,4 @@
+# From: chapter11
+# Language: text
+
+7. Resume operations

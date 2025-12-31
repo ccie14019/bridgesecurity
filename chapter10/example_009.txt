@@ -1,0 +1,126 @@
+# From: chapter10
+# Language: markdown
+
+# Incident Report: INC-1001
+
+## Executive Summary
+Brief description of what happened, impact, and resolution.
+
+## Incident Details
+- **Incident ID**: INC-1001
+- **Type**: Validator Compromise
+- **Severity**: Critical
+- **Detected**: 2024-01-15 14:23 UTC
+- **Contained**: 2024-01-15 15:45 UTC
+- **Resolved**: 2024-01-16 08:30 UTC
+- **Total Duration**: 18 hours 7 minutes
+
+## Timeline
+| Time (UTC) | Event |
+|------------|-------|
+| 14:23 | Anomaly detected: Unusual signing behavior on validator-3 |
+| 14:25 | Incident response team activated |
+| 14:30 | Validator-3 isolated from network |
+| 14:35 | Memory dump captured |
+| 14:40 | Logs preserved |
+| 15:00 | Attack vector identified: SSH key compromise |
+| 15:15 | Validator keys rotated |
+| 15:45 | Containment complete |
+| 16:00 | Eradication begins |
+| 18:30 | System restored from backup |
+| 20:00 | Gradual recovery initiated |
+| 08:30 (next day) | Full operation restored |
+
+## Root Cause Analysis
+### What Happened
+Attacker gained access to validator-3 through compromised SSH key. The key was stored in a developer's laptop that was infected with malware.
+
+### How It Happened
+1. Developer laptop infected with info-stealer malware
+2. Malware exfiltrated SSH private keys
+3. Attacker used stolen key to access validator-3
+4. Attacker attempted to sign fraudulent transactions
+5. Anomaly detection caught unusual signing patterns
+
+### Why It Happened
+- SSH keys not protected with passphrase
+- No hardware security module (HSM) for key storage
+- Insufficient endpoint security on developer laptops
+- No multi-factor authentication for SSH
+
+## Impact Assessment
+### Technical Impact
+- Validator-3 offline for 18 hours
+- Consensus temporarily degraded (9/10 validators)
+- No fraudulent transactions successfully signed
+- No funds lost
+
+### Business Impact
+- Bridge availability: 99.9% maintained (consensus continued with 9 validators)
+- User impact: Minimal (slightly slower transaction processing)
+- Reputation: Contained before public awareness
+- Financial: $50,000 in incident response costs
+
+### Regulatory Impact
+- No regulatory reporting required (no funds lost)
+- Voluntary disclosure to auditors
+
+## Response Effectiveness
+### What Went Well
+- ✓ Rapid detection (anomaly detection worked)
+- ✓ Quick containment (< 2 hours)
+- ✓ No funds lost
+- ✓ Good team coordination
+- ✓ Effective communication
+
+### What Could Be Improved
+- ✗ SSH key management inadequate
+- ✗ Endpoint security insufficient
+- ✗ Recovery took longer than desired
+- ✗ Backup restoration process manual
+
+## Lessons Learned
+1. **SSH Key Management**: Implement HSM for all validator keys
+2. **Endpoint Security**: Enforce EDR on all devices with access
+3. **MFA**: Require MFA for all SSH connections
+4. **Automation**: Automate recovery procedures
+5. **Testing**: Regular incident response drills
+
+## Action Items
+| # | Action | Owner | Due Date | Status |
+|---|--------|-------|----------|--------|
+| 1 | Deploy HSM for validator keys | Security Team | 2024-02-01 | In Progress |
+| 2 | Implement SSH MFA | Infrastructure | 2024-01-25 | Completed |
+| 3 | Deploy EDR on all endpoints | Security Team | 2024-02-15 | Not Started |
+| 4 | Automate recovery procedures | DevOps | 2024-03-01 | Not Started |
+| 5 | Conduct quarterly IR drills | Security Team | Ongoing | Not Started |
+| 6 | Update incident response playbook | Security Team | 2024-01-20 | Completed |
+
+## Recommendations
+### Immediate (< 1 week)
+- Rotate all SSH keys
+- Enable MFA on all systems
+- Audit all access logs
+
+### Short-term (< 1 month)
+- Deploy HSM for key management
+- Implement EDR on all endpoints
+- Enhance monitoring for key usage
+
+### Long-term (< 3 months)
+- Implement zero-trust architecture
+- Automate incident response
+- Regular security training
+
+## Appendices
+### A. Technical Details
+Detailed technical analysis, logs, forensic findings
+
+### B. Communication Log
+All internal and external communications during incident
+
+### C. Evidence
+Preserved logs, memory dumps, network captures
+
+### D. Cost Analysis
+Detailed breakdown of incident costs

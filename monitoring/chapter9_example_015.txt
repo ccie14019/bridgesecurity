@@ -1,0 +1,88 @@
+# From: chapter9
+# Language: ruby
+
+# logstash/pipeline/bridge.conf
+
+input {
+  beats {
+    port => 5044
+  }
+}
+
+filter {
+  # Parse system logs
+  if [fields][log_type] == "system" {
+    grok {
+      match => { "message" => "%{SYSLOGTIMESTAMP:timestamp} %{SYSLOGHOST:hostname} %{DATA:program}(?:\[%{POSINT:pid}\])?: %{GREEDYDATA:message}" }
+    }
+  }
+  
+  # Parse validator logs
+  if [fields][log_type] == "validator" {
+    grok {
+      match => { "message" => "%{TIMESTAMP_ISO8601:timestamp} \[%{LOGLEVEL:level}\] %{GREEDYDATA:message}" }
+    }
+  }
+  
+  # Parse Nginx access logs
+  if [fields][log_type] == "nginx_access" {
+    grok {
+      match => { "message" => "%{IPORHOST:client_ip} - - \[%{HTTPDATE:timestamp}\] &quot;%{WORD:method} %{URIPATHPARAM:request} HTTP/%{NUMBER:http_version}&quot; %{NUMBER:status_code} %{NUMBER:bytes_sent} &quot;%{DATA:referrer}&quot; &quot;%{DATA:user_agent}&quot;" }
+    }
+    
+    # Detect suspicious patterns
+    if [status_code] == "401" or [status_code] == "403" {
+      mutate {
+        add_tag => ["security_event", "unauthorized_access"]
+      }
+    }
+    
+    if [status_code] == "500" or [status_code] == "502" or [status_code] == "503" {
+      mutate {
+        add_tag => ["error", "server_error"]
+      }
+    }
+  }
+  
+  # Parse audit logs
+  if [fields][log_type] == "audit" {
+    grok {
+      match => { "message" => "type=%{WORD:audit_type} msg=audit\(%{NUMBER:audit_timestamp}:%{NUMBER:audit_id}\): %{GREEDYDATA:audit_message}" }
+    }
+    
+    # Tag security-relevant events
+    if [audit_type] in ["USER_AUTH", "USER_ACCT", "CRED_ACQ", "USER_START", "USER_END"] {
+      mutate {
+        add_tag => ["security_event", "authentication"]
+      }
+    }
+  }
+  
+  # Add GeoIP data
+  if [client_ip] {
+    geoip {
+      source => "client_ip"
+    }
+  }
+  
+  # Parse timestamp
+  date {
+    match => [ "timestamp", "ISO8601", "dd/MMM/yyyy:HH:mm:ss Z" ]
+    target => "@timestamp"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["elasticsearch:9200"]
+    index => "bridge-logs-%{+YYYY.MM.dd}"
+  }
+  
+  # Output security events to separate index
+  if "security_event" in [tags] {
+    elasticsearch {
+      hosts => ["elasticsearch:9200"]
+      index => "bridge-security-%{+YYYY.MM.dd}"
+    }
+  }
+}
